@@ -343,26 +343,37 @@ if st.button("🔮 Predict Dropout Risk", use_container_width=True):
 
         probability = model.predict_proba(X_scaled)[0][1]
 
-dropout_probability = probability
-no_dropout_probability = 1 - probability
+        # -------------------------------------------------
+        # 10. DISPLAY RESULT
+        # -------------------------------------------------
 
-st.subheader("Prediction Result")
+        dropout_probability = probability
+        no_dropout_probability = 1 - probability
 
-if prediction == 1:
-    st.error("🔴 **DROPOUT**")
-else:
-    st.success("🟢 **NO DROPOUT**")
+        st.subheader("Prediction Result")
 
-col1, col2 = st.columns(2)
+        if prediction == 1:
+            st.error("🔴 DROPOUT")
+        else:
+            st.success("🟢 NO DROPOUT")
 
-with col1:
-    st.metric(
-        "Dropout Probability",
-        f"{dropout_probability * 100:.2f}%"
-    )
+        col1, col2 = st.columns(2)
 
-with col2:
-    st.metric(
-        "No Dropout Probability",
-        f"{no_dropout_probability * 100:.2f}%"
-    )
+        with col1:
+            st.metric(
+                "Dropout Probability",
+                f"{dropout_probability * 100:.2f}%"
+            )
+
+        with col2:
+            st.metric(
+                "No Dropout Probability",
+                f"{no_dropout_probability * 100:.2f}%"
+            )
+
+
+    except Exception as e:
+
+        st.error(
+            f"Prediction failed: {str(e)}"
+        )
